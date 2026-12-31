@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08080B">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="HWNFT CEO HQ — Collect your TikTok Shop Affiliate commissions.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HWNFT HQ">
+<meta name="application-name" content="HWNFT CEO HQ">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<title>HWNFT CEO HQ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#08080B;color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;background:#08080B;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+.app{width:100%;max-width:480px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:center;gap:12px}
+header img{width:46px;height:46px;border-radius:12px;flex:none}
+header h1{font-size:18px;line-height:1.1;letter-spacing:.12em;font-weight:850}
+header p{margin-top:5px;color:#aaaab3;font-size:13px;line-height:1.3}
+.tabs{display:flex;align-self:center;width:min(100%,260px);margin-top:18px;padding:4px;gap:4px;border-radius:999px;background:#141418;border:1px solid #26262e}
+.tabs button{flex:1;min-height:40px;border-radius:999px;background:transparent;color:#b8b8c2;font-size:15px;font-weight:750;letter-spacing:.02em;transition:background .15s ease,color .15s ease}
+.tabs button[aria-selected="true"]{background:#FF6B00;color:#08080B}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+#view-collect{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-bottom:7vh}
+#view-collect[hidden],#view-desk[hidden]{display:none}
+.balance-label{font-size:17px;font-weight:600;color:#b8b8c2;letter-spacing:.01em}
+.balance{font-size:clamp(72px,24vw,112px);line-height:1;font-weight:850;letter-spacing:-.065em;margin:14px 0 56px;font-variant-numeric:tabular-nums}
+button,a{font-family:inherit}
+button{cursor:pointer;border:0}
+#collect{width:100%;min-height:78px;border-radius:22px;background:#FF6B00;color:#08080B;font-size:25px;font-weight:900;letter-spacing:.12em;box-shadow:0 0 28px rgba(255,107,0,.38),0 0 80px rgba(255,107,0,.18);transition:transform .12s ease}
+#collect:active{transform:scale(.98)}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#callShanna{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;margin-top:14px;border-radius:18px;background:#141418;border:1px solid #2c2c34;color:#fff;text-decoration:none;font-size:17px;font-weight:750;letter-spacing:.01em;transition:transform .12s ease}
+#callShanna:active{transform:scale(.98)}
+#callShanna svg{width:19px;height:19px;flex:none;color:#FF6B00}
+.call-caption{margin-top:9px;font-size:12px;line-height:1.4;color:#8f8f99}
+#view-desk{flex-direction:column;gap:12px;padding-top:20px;text-align:left}
+.desk-head{display:flex;flex-direction:column;gap:3px;padding:0 2px 2px}
+.desk-head h2{font-size:20px;font-weight:850;letter-spacing:-.01em}
+.stamp{font-size:12px;line-height:1.4;color:#9a9aa4}
+.card{background:#121216;border:1px solid #24242c;border-radius:18px;padding:14px 16px;min-width:0}
+.card h3{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#FF6B00;margin-bottom:10px}
+.rev{font-size:34px;line-height:1;font-weight:850;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.rev-split{margin-top:8px;font-size:13px;line-height:1.4;color:#b8b8c2}
+.rows{list-style:none;display:flex;flex-direction:column}
+.rows li{padding:10px 0;border-top:1px solid #23232a;min-width:0}
+.rows li:first-child{padding-top:0;border-top:0}
+.rows li:last-child{padding-bottom:0}
+.row-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.row-title{font-size:14.5px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.row-title a{color:#fff;text-decoration:none}
+.row-title a:hover{text-decoration:underline}
+.row-note{margin-top:4px;font-size:12.5px;line-height:1.45;color:#aaaab3;overflow-wrap:anywhere}
+.pill{flex:none;display:inline-flex;align-items:center;gap:5px;margin-top:1px;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.08em;background:rgba(255,107,0,.14);color:#FF8A33;border:1px solid rgba(255,107,0,.35)}
+.pill.work{background:#1c1c22;color:#cfcfd6;border-color:#2e2e36}
+.dot{width:6px;height:6px;border-radius:50%;background:#FF6B00;box-shadow:0 0 6px #FF6B00}
+.pub{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;min-width:0}
+.pub .txt{flex:1;min-width:0}
+.pub .kind{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9a9aa4;margin-bottom:2px}
+.pub .name{display:block;font-size:14px;line-height:1.35;font-weight:650;overflow-wrap:anywhere}
+.pub .go{flex:none;color:#FF6B00;font-size:18px;font-weight:700}
+.pub:hover .name{text-decoration:underline}
+dialog{width:100%;max-width:480px;max-height:calc(100dvh - env(safe-area-inset-top) - 12px);margin:auto auto 0;border:1px solid #2b2b32;border-bottom:0;border-radius:28px 28px 0 0;background:#131317;color:#fff;padding:26px max(22px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 -20px 70px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(0,0,0,.76);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+dialog[open]{animation:rise .2s ease-out}
+.sheet-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sheet-top h2{font-size:17px;font-weight:650;color:#c5c5ce}
+.sheet-top strong{font-size:36px;line-height:1;font-weight:850;letter-spacing:-.04em}
+.note{margin-top:12px;font-size:13px;line-height:1.5;color:#aaaab3}
+.destination{margin:20px 0;padding:20px 0;border-top:1px solid #2c2c33;border-bottom:1px solid #2c2c33}
+.destination h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#FF6B00;margin-bottom:10px}
+.destination p{font-size:15px;line-height:1.5;overflow-wrap:break-word}
+.instruction{font-size:13px;line-height:1.5;color:#aaaab3;margin-bottom:14px}
+.action{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:16px;background:#FF6B00;color:#08080B;text-decoration:none;font-size:17px;font-weight:800}
+#close{width:100%;min-height:48px;margin-top:8px;background:transparent;color:#d4d4dc;font-size:16px;font-weight:650;border-radius:14px}
+body.locked{overflow:hidden}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(max-width:350px){.app{padding-left:18px;padding-right:18px}dialog{padding-left:18px;padding-right:18px}.balance{margin-bottom:44px}.card{padding:13px 14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-height:600px){dialog{padding-top:18px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}.destination{margin:14px 0;padding:14px 0}.destination p{font-size:14px;line-height:1.4}.instruction{margin-bottom:10px}.action{min-height:50px}#close{min-height:44px;margin-top:4px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<img src="./icons/icon-192.png" alt="" width="46" height="46">
+<div><h1>HWNFT</h1><p>Bosses never clock out.</p></div>
+</header>
+<div class="tabs" role="tablist" aria-label="Views">
+<button id="tab-collect" type="button" role="tab" aria-selected="true" aria-controls="view-collect">Collect</button>
+<button id="tab-desk" type="button" role="tab" aria-selected="false" aria-controls="view-desk" tabindex="-1">Desk</button>
+</div>
+<main>
+<section id="view-collect" role="tabpanel" aria-labelledby="tab-collect">
+<h2 class="balance-label">Available to Collect</h2>
+<p class="balance">$0.00</p>
+<button id="collect" type="button" aria-haspopup="dialog" aria-controls="collectSheet">COLLECT</button>
+<a id="callShanna" href="grokbot://app/v1/agent?id=520d2f4b-55cd-4cf6-a28e-bdabdc28e5a8" aria-describedby="callCaption"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call Shanna</a>
+<p class="call-caption" id="callCaption">Opens Shanna in Grok Bot to start or end a voice call.</p>
+</section>
+<section id="view-desk" role="tabpanel" aria-labelledby="tab-desk" hidden>
+<div class="desk-head">
+<h2>Shanna's Desk</h2>
+<p class="stamp">Static snapshot, not a live feed<br>Last updated <time datetime="2026-12-28T02:35-05:00">Mon, Dec 28, 2026, 2:35 AM ET</time></p>
+</div>
+<div class="card">
+<h3>Revenue</h3>
+<p class="rev">$0.00</p>
+<p class="rev-split">YouTube: $0.00 · TikTok Shop: $0.00</p>
+</div>
+<div class="card">
+<h3>Running Now</h3>
+<ul class="rows">
+<li>
+<div class="row-top"><p class="row-title"><a href="https://www.youtube.com/watch?v=iZ-xn1of-aE" target="_blank" rel="noopener noreferrer">24/7 YouTube Boss-Raid Live Lounge</a></p><span class="pill"><span class="dot"></span>LIVE</span></div>
+<p class="row-note">Nex Playground gear drop added</p>
+</li>
+<li>
+<div class="row-top"><p class="row-title">TikTok Shop Team (Aria · Devon · Nora)</p><span class="pill work">STAGED</span></div>
+<p class="row-note">Top 5 best-sellers finalized. Pick #1 Nex Playground passed 5-gate QA and is staged in TikTok Studio Drafts. Testing the desktop Showcase portal now.</p>
+</li>
+<li>
+<div class="row-top"><p class="row-title">YouTube Team (Maya · Leo · Cole · Zoe)</p><span class="pill work">6 LIVE</span></div>
+<p class="row-note">6 Public Shorts live today · 0 copyright issues</p>
+</li>
+</ul>
+</div>
+<div class="card">
+<h3>Latest Verified Publishes</h3>
+<ul class="rows">
+<li><a class="pub" href="https://youtube.com/shorts/CcEE9gMGRC4" target="_blank" rel="noopener noreferrer"><span class="txt"><span class="kind">YouTube Short</span><span class="name">Game Night With Zero Controllers?! | Nex Playground #HWNFT</span></span><span class="go" aria-hidden="true">›</span></a></li>
+<li><a class="pub" href="https://www.youtube.com/watch?v=iZ-xn1of-aE" target="_blank" rel="noopener noreferrer"><span class="txt"><span class="kind">YouTube Live</span><span class="name">24/7 Live Lounge</span></span><span class="go" aria-hidden="true">›</span></a></li>
+<li><a class="pub" href="https://www.tiktok.com/@hardworknofreetime/video/7724241752084794655" target="_blank" rel="noopener noreferrer"><span class="txt"><span class="kind">TikTok</span><span class="name">TikTok Video #1</span></span><span class="go" aria-hidden="true">›</span></a></li>
+</ul>
+</div>
+</section>
+</main>
+</div>
+<dialog id="collectSheet" aria-labelledby="sheetTitle">
+<div class="sheet-top"><h2 id="sheetTitle">Available now:</h2><strong>$0.00</strong></div>
+<p class="note">Minimum withdrawal is $2; earliest payout from a sale today is estimated Mon, Jan 4, 2027, after delivery and settlement.</p>
+<div class="destination">
+<h3>Payout destination</h3>
+<p>TikTok Shop does not pay out directly to Apple Pay. U.S. payouts go to PayPal (1 business day) or your U.S. Bank Account (3–5 business days) — you can move funds from your bank/debit to Apple Cash.</p>
+</div>
+<p class="instruction">This app does not send money. Withdraw inside TikTok under TikTok Shop for Creator → Earnings.</p>
+<a class="action" href="https://www.tiktok.com/tiktokstudio" target="_blank" rel="noopener noreferrer">Open TikTok Payouts</a>
+<button id="close" type="button">Close</button>
+</dialog>
+<script>
+(function(){
+  const collect=document.getElementById("collect");
+  const sheet=document.getElementById("collectSheet");
+  const close=document.getElementById("close");
+  collect.addEventListener("click",function(){
+    sheet.showModal();
+    document.body.classList.add("locked");
+  });
+  close.addEventListener("click",function(){sheet.close();});
+  sheet.addEventListener("click",function(event){
+    if(event.target!==sheet)return;
+    const r=sheet.getBoundingClientRect();
+    if(event.clientY<r.top||event.clientY>r.bottom||event.clientX<r.left||event.clientX>r.right)sheet.close();
+  });
+  sheet.addEventListener("close",function(){
+    document.body.classList.remove("locked");
+    collect.focus({preventScroll:true});
+  });
+  const tabs=[document.getElementById("tab-collect"),document.getElementById("tab-desk")];
+  const views={ "tab-collect":document.getElementById("view-collect"), "tab-desk":document.getElementById("view-desk") };
+  function select(tab,focus){
+    tabs.forEach(function(t){
+      const on=t===tab;
+      t.setAttribute("aria-selected",on?"true":"false");
+      t.tabIndex=on?0:-1;
+      views[t.id].hidden=!on;
+    });
+    if(focus)tab.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener("click",function(){select(t,false);});
+    t.addEventListener("keydown",function(e){
+      if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
+      e.preventDefault();
+      select(tabs[(i+1)%tabs.length],true);
+    });
+  });
+  if("serviceWorker" in navigator){
+    window.addEventListener("load",function(){
+      navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"}).catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>
